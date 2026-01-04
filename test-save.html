@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试文件保存功能</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .content {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>测试文件保存功能</h1>
+        
+        <div class="status" id="status"></div>
+        
+        <h2>测试内容</h2>
+        <div class="content" id="test-content"># 测试文章标题
+
+这是一篇测试文章，用于测试文件保存功能。
+
+## 第一段
+这是文章的第一段内容，包含一些文本和一张图片。
+
+![测试图片](https://via.placeholder.com/600x400?text=Test+Image)
+
+## 第二段
+这是文章的第二段内容，包含更多的文本。
+
+### 列表测试
+- 列表项1
+- 列表项2
+- 列表项3
+
+### 引用测试
+> 这是一段引用内容，用于测试Markdown格式转换。
+
+文章结束，感谢阅读！</div>
+        
+        <h2>测试操作</h2>
+        <p>点击下面的按钮测试文件保存功能：</p>
+        
+        <button class="btn" onclick="testSaveFile()">测试文件保存</button>
+        <button class="btn" onclick="testSaveFileWithoutAI()">直接保存（不调用AI）</button>
+        <button class="btn" onclick="clearStatus()">清除状态</button>
+        
+        <h2>使用说明</h2>
+        <ul>
+            <li>确保「知识收集小助手」扩展已安装并启用</li>
+            <li>打开浏览器控制台（F12）查看详细日志</li>
+            <li>点击按钮后，文件将保存到浏览器默认下载目录</li>
+            <li>检查下载目录，确认文件是否生成</li>
+        </ul>
+    </div>
+
+    <script>
+        // 显示状态信息
+        function showStatus(message, type = 'success') {
+            const statusElement = document.getElementById('status');
+            statusElement.textContent = message;
+            statusElement.className = `status ${type}`;
+        }
+
+        // 清除状态信息
+        function clearStatus() {
+            const statusElement = document.getElementById('status');
+            statusElement.textContent = '';
+            statusElement.className = 'status';
+        }
+
+        // 直接保存文件，不调用AI
+        async function testSaveFileWithoutAI() {
+            console.log('=== 开始测试直接保存文件 ===');
+            showStatus('正在保存文件...');
+            
+            // 注意：chrome.runtime.sendMessage只能在扩展上下文中使用
+            // 不能在普通网页中直接调用，因此这个测试方法已修改
+            
+            showStatus('测试方法已更新，请使用以下方式测试:', 'error');
+            showStatus('1. 右键点击页面 → 选择「测试文件下载」', 'error');
+            showStatus('2. 或使用扩展UI面板中的「收集当前页面」按钮', 'error');
+            
+            console.log('错误：chrome.runtime.sendMessage只能在扩展上下文中使用');
+            console.log('请使用以下方式测试：');
+            console.log('1. 右键点击页面 → 选择「测试文件下载」');
+            console.log('2. 或使用扩展UI面板中的「收集当前页面」按钮');
+            
+            console.log('=== 测试直接保存文件结束 ===');
+        }
+
+        // 测试保存文件（完整流程）
+        async function testSaveFile() {
+            console.log('=== 开始测试完整文件保存流程 ===');
+            showStatus('正在处理...');
+            
+            try {
+                // 1. 获取页面内容
+                console.log('1. 获取页面内容');
+                const title = document.title;
+                const content = document.getElementById('test-content').textContent;
+                
+                // 2. 模拟标签选择
+                console.log('2. 模拟标签选择');
+                const tag = '测试';
+                
+                // 3. 模拟AI转换（直接返回内容，不调用API）
+                console.log('3. 模拟AI转换');
+                const mdContent = content;
+                
+                // 4. 保存文件
+                console.log('4. 保存文件');
+                await testSaveFileWithoutAI();
+                
+                console.log('=== 完整测试流程结束 ===');
+            } catch (error) {
+                console.error('测试过程中发生错误:', error);
+                showStatus(`测试失败: ${error.message}`, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
